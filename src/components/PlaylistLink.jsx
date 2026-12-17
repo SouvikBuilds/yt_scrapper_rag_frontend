@@ -114,12 +114,12 @@ const PlaylistLink = ({ playlistUrl, setPlaylistUrl }) => {
     <form onSubmit={handleIngest} className="flex items-start gap-3 flex-col">
       <label
         htmlFor="playlist_link"
-        className="text-gray-500 text-xl font-semibold"
+        className="text-gray-500 text-lg sm:text-xl font-semibold"
       >
         ENTER PLAYLIST LINK
       </label>
 
-      <div className="flex items-center justify-center gap-5">
+      <div className="flex w-full items-center gap-3 sm:gap-5">
         <input
           type="text"
           id="playlist_link"
@@ -130,20 +130,20 @@ const PlaylistLink = ({ playlistUrl, setPlaylistUrl }) => {
           }}
           disabled={running}
           placeholder="https://www.youtube.com/playlist?list=..."
-          className="text-2xl w-xl text-white px-3 py-1 rounded focus:ring border border-gray-400 disabled:opacity-60"
+          className="flex-1 min-w-0 sm:max-w-xl text-lg sm:text-2xl text-white px-3 py-1 rounded focus:ring border border-gray-400 disabled:opacity-60"
         />
 
         <button
           type="submit"
           disabled={running}
-          className="min-w-20 h-10 px-3 flex items-center justify-center rounded bg-red-600 cursor-pointer text-xl text-white font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
+          className="shrink-0 min-w-20 h-10 px-3 flex items-center justify-center rounded bg-red-600 cursor-pointer text-lg sm:text-xl text-white font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {running ? "Ingesting…" : "Ingest"}
         </button>
       </div>
 
       {status && (
-        <p className={`${statusColor[status.type]} text-md max-w-xl`}>
+        <p className={`${statusColor[status.type]} text-sm sm:text-base max-w-xl break-words`}>
           {status.text}
         </p>
       )}
