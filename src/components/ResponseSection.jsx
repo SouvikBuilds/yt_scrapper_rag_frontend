@@ -21,9 +21,13 @@ const ResponseSection = ({ results = [], onPlay }) => {
             key={`${videoId}-${start}`}
             className="flex items-start gap-2 flex-col bg-yellow-500 rounded-xl border border-red-300 px-3 py-2 w-full"
           >
-            <h1 className="text-lg sm:text-xl font-bold text-black break-words">{title}</h1>
+            <h1 className="text-lg sm:text-xl font-bold text-black wrap-break-word">
+              {title}
+            </h1>
             {text && (
-              <p className="text-black/80 text-sm line-clamp-3 break-words">{text}</p>
+              <p className="text-black/80 text-sm line-clamp-3 wrap-break-word">
+                {text}
+              </p>
             )}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <button

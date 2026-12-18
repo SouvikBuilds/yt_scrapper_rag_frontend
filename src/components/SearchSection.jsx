@@ -33,7 +33,10 @@ const SearchSection = ({ playlistId, onResult }) => {
 
   return (
     <form onSubmit={handleSearch} className="flex items-start gap-3 flex-col">
-      <label htmlFor="search_topic" className="text-gray-500 text-lg sm:text-xl font-semibold">
+      <label
+        htmlFor="search_topic"
+        className="text-gray-500 text-lg sm:text-xl font-semibold"
+      >
         ENTER TOPIC TO SEARCH
       </label>
 
@@ -56,7 +59,11 @@ const SearchSection = ({ playlistId, onResult }) => {
         </button>
       </div>
 
-      {error && <p className="text-red-400 text-sm sm:text-base break-words">{error}</p>}
+      {error && (
+        <p className="text-red-400 text-sm sm:text-base wrap-break-word">
+          {error}
+        </p>
+      )}
     </form>
   );
 };
